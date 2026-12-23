@@ -21,8 +21,11 @@
     --serif:"Instrument Serif",Georgia,serif;
     --sans:"Inter",system-ui,sans-serif;
     --mono:"Geist Mono",ui-monospace,SFMono-Regular,monospace;
-    --pad:64px;
+    --pad:72px;
     --gutter:344px;
+    --inset:24px;
+    --mod:48px;
+    --dim:#909090;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -80,19 +83,55 @@
   }
 
   /* ---------------------------------------------------------------- page */
-  main{position:relative;z-index:10;background:var(--ground)}
+  main{
+    position:relative;z-index:10;
+    background-color:var(--ground);
+    background-image:url(grain.png),
+      linear-gradient(to right, rgba(28,27,23,.05) 0 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28,27,23,.05) 0 1px, transparent 1px);
+    background-size:128px 128px,120px 120px,120px 120px;
+  }
   section{position:relative}
   .wrap{width:calc(100vw - var(--pad)*2 - var(--gutter));max-width:1000px}
   .rule{height:1px;background:var(--rule);width:100%}
   .mono{font-family:var(--mono);text-transform:uppercase}
 
+  /* ------------------------------------------- print panel and margins */
+  #panel{
+    position:absolute;left:var(--inset);right:var(--inset);top:var(--inset);bottom:var(--inset);
+    border:.5px solid var(--rule);pointer-events:none;z-index:1;
+    background-image:
+      repeating-linear-gradient(to right, var(--rule) 0 .5px, transparent .5px var(--mod)),
+      repeating-linear-gradient(to right, var(--rule) 0 .5px, transparent .5px var(--mod));
+    background-repeat:repeat-x,repeat-x;
+    background-position:0 0,0 100%;
+    background-size:100% 9px,100% 9px;
+  }
+  #panel::before,#panel::after{
+    content:"";position:absolute;top:0;bottom:0;width:9px;
+    background:repeating-linear-gradient(to bottom, var(--rule) 0 .5px, transparent .5px var(--mod));
+  }
+  #panel::before{left:-.5px}
+  #panel::after{right:-.5px}
+  #ruler{
+    position:absolute;top:0;bottom:0;right:-.5px;width:13px;
+    background:
+      repeating-linear-gradient(to bottom, var(--rule) 0 .5px, transparent .5px 12px) right top/5px 100% no-repeat,
+      repeating-linear-gradient(to bottom, rgba(28,27,23,.5) 0 .5px, transparent .5px var(--mod)) right top/11px 100% no-repeat;
+  }
+  #ruler span{
+    position:absolute;right:14px;transform:translateY(-50%);
+    font-family:var(--mono);font-size:7px;letter-spacing:.1em;opacity:.38;
+  }
+
   /* cover */
-  #cover{min-height:100svh;padding:84px var(--pad) 0;display:flex;flex-direction:column}
+  #cover{min-height:100svh;padding:96px var(--pad) 0;display:flex;flex-direction:column}
   .mast{
     font-family:var(--serif);font-weight:400;
-    font-size:clamp(54px,9.6vw,138px);line-height:.9;letter-spacing:-.02em;
+    font-size:clamp(54px,9.6vw,138px);line-height:1;letter-spacing:-.02em;
     text-align:center;margin:0;
   }
+  .mast .dim{color:var(--dim)}
   .cover-rule{width:min(520px,72vw);height:1px;background:var(--rule);margin:22px auto 16px}
   .strip{
     font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
@@ -124,8 +163,8 @@
   .cover-rule-foot{height:1px;background:var(--rule);margin-top:auto}
 
   /* plates */
-  .plate{padding:120px var(--pad) 40px}
-  .plate + .plate{padding-top:40px}
+  .plate{padding:144px var(--pad) 48px}
+  .plate + .plate{padding-top:48px}
   .phead{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
   .plabel{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
   .plabel i{width:6px;height:6px;background:var(--acc);display:block}
@@ -177,17 +216,18 @@
 
   /* ------------------------------------------------------------ phone */
   @media (max-width:1099px){
-    :root{--pad:24px;--gutter:0px}
+    :root{--pad:36px;--gutter:0px;--inset:12px;--mod:24px}
     .wrap{width:auto}
-    .bar{padding:0 20px;font-size:9px}
+    .bar{padding:0 var(--pad);font-size:9px}
     .bar nav{display:none}
   }
   @media (max-width:760px){
-    :root{--pad:20px}
+    :root{--pad:36px}
     #cover{padding-top:76px}
     .mast{font-size:58px}
     #slot-cover,.fcap,.index{width:min(286px,72vw)}
     .strip{font-size:7.5px;letter-spacing:.1em;max-width:290px;line-height:2.1}
+    #ruler span{display:none}
     .strip .opt{display:block;color:var(--acc);letter-spacing:.14em;margin-top:2px}
     .strip span:not(:last-child)::after{margin:0 7px}
     .strip span.opt::after{content:none}
@@ -195,15 +235,15 @@
     .fcap{font-size:6.5px;letter-spacing:.12em}
     .index{font-size:8px}
     .cover-foot{font-size:8px;padding-bottom:26px}
-    .plate{padding:64px 20px 26px}
-    .plate + .plate{padding-top:26px}
+    .plate{padding:72px var(--pad) 24px}
+    .plate + .plate{padding-top:24px}
     .phead{margin-bottom:18px}
     .ptitle{font-size:30px;margin-bottom:14px}
     .pcopy{font-size:14px;line-height:1.5;margin-bottom:22px}
     .spec{grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:20px;padding-top:14px}
     .spec dt{font-size:7.5px}
     .spec dd{font-size:9px}
-    #contact{padding:80px 20px 70px}
+    #contact{padding:96px var(--pad) 72px}
     #contact h2{font-size:34px}
     .rows li{grid-template-columns:96px 1fr;padding:9px 0}
     .rows .k{font-size:7.5px}
@@ -240,8 +280,10 @@
 
 <main>
 
+  <div id="panel" aria-hidden="true"><div id="ruler"></div></div>
+
   <section id="cover">
-    <h1 class="mast">Varshith<br>Karkera</h1>
+    <h1 class="mast">Varshith<br><span class="dim">Karkera</span></h1>
     <div class="cover-rule"></div>
     <p class="strip"><span>Bangalore</span><span>websites and small software</span><span class="opt">open to work January 2027</span></p>
     <div id="slot-cover"></div>
@@ -535,6 +577,22 @@
   measure(); frame();
   if (reduce) { /* still drive on scroll, just without the idle tick */ }
   setInterval(function(){ if (!reduce) kick(); }, 220);
+})();
+</script>
+<script>
+(function(){
+  var r=document.getElementById('ruler'); if(!r) return;
+  function build(){
+    var h=r.getBoundingClientRect().height;
+    while(r.firstChild) r.removeChild(r.firstChild);
+    for(var y=0;y<h;y+=192){
+      var e=document.createElement('span');
+      e.textContent=('000'+y).slice(-4);
+      e.style.top=y+'px';
+      r.appendChild(e);
+    }
+  }
+  build(); addEventListener('resize',build); setTimeout(build,700);
 })();
 </script>
 </body>
